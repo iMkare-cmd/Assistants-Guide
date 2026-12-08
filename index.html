@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settling in France: a checklist for language assistants</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A checklist and guide for language assistants settling in France: visa, bank, housing, health insurance and more.">
+<style>
+:root{--ink:#14202B;--snow:#F5F8FB;--card:#FFFFFF;--alp:#1E3A5F;--glacier:#2A7F8E;--line:#D5DFE8;--muted:#4A5B6B;--amber:#FFF1D6}
+@media (prefers-color-scheme:dark){:root{--ink:#E8EEF4;--snow:#0F1A24;--card:#17252F;--alp:#9CC3EA;--glacier:#6CC2CF;--line:#2A3B48;--muted:#A9B8C5;--amber:#3A2E14}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--snow);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--alp);color:#F5F8FB;padding:40px 20px 28px}
+@media (prefers-color-scheme:dark){header{background:#16293B;color:#E8EEF4}}
+.wrap{max-width:760px;margin:0 auto}
+h1{font:700 clamp(28px,6vw,42px)/1.15 Georgia,"Iowan Old Style",serif;margin:0 0 10px}
+header p{margin:0;max-width:56ch;opacity:.92}
+.progress{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:12px 20px}
+.progress .wrap{display:flex;align-items:center;gap:16px}
+.bar{flex:1;height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--glacier);transition:width .3s}
+#count{font-weight:600;white-space:nowrap}
+main{padding:12px 20px 48px}
+h2{font:700 26px/1.2 Georgia,"Iowan Old Style",serif;margin:36px 0 6px}
+.sub{margin:0 0 14px;color:var(--muted)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:14px 16px}
+.item.done .t{text-decoration:line-through;color:var(--muted)}
+label{display:flex;gap:14px;align-items:flex-start;cursor:pointer}
+input[type=checkbox]{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--glacier)}
+.t{font-weight:600}
+details{margin:8px 0 0 38px}
+summary{cursor:pointer;color:var(--alp);font-size:15px;font-weight:600}
+details p{margin:8px 0 0;font-size:16px}
+.when{font-size:14px;color:var(--muted);font-weight:400}
+.note{background:var(--amber);border-radius:10px;padding:14px 16px;margin:28px 0 0;font-size:15px}
+button{font:inherit;font-size:15px;background:none;color:var(--alp);border:1px solid var(--alp);border-radius:8px;padding:8px 14px;cursor:pointer;margin-top:20px}
+:focus-visible{outline:3px solid var(--glacier);outline-offset:2px}
+a{color:var(--alp)}
+footer{padding:0 20px 40px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Settling in France as a language assistant</h1>
+<p>A checklist and guide for the steps before you leave and during your first months. Tick items off as you go: your progress stays on this device.</p>
+</div></header>
+<div class="progress"><div class="wrap"><div class="bar" role="progressbar" aria-label="Checklist progress" aria-valuemin="0" aria-valuemax="100" id="pb"><span id="fill"></span></div><div id="count" aria-live="polite"></div></div></div>
+<main><div class="wrap" id="app"></div>
+<div class="wrap"><div class="note"><b>Check the details for your situation.</b> Rules and documents vary by nationality, académie and bank, and they change. Confirm each step with your school, your académie and official sites such as <a href="https://www.service-public.fr" target="_blank" rel="noopener">service-public.fr</a> and <a href="https://france-visas.gouv.fr" target="_blank" rel="noopener">france-visas.gouv.fr</a>.</div>
+<button id="reset" type="button">Reset my progress</button></div></main>
+<footer><div class="wrap">An independent guide made by and for language assistants. Not an official government or académie document.</div></footer>
+<script>
+var DATA=[
+{h:"Before you leave",s:"Do these while you are still at home.",items:[
+["Confirm your placement and keep the paperwork","Accept your placement on the platform your académie uses and save every confirmation. Keep digital and printed copies of your placement letter and contract: you will need them for the visa, the bank and the school."],
+["Apply for your long-stay visa, if you need one","Check your requirements on France-Visas, book your appointment early and bring everything the consulate lists. Read the visa notice carefully: it explains whether you must validate the visa online after you arrive."],
+["Contact your school","Email your school contact to ask your start date, timetable, who will welcome you and whether the school can help with housing. Schools often know local landlords and other assistants."],
+["Arrange your first accommodation","Book at least a temporary place for the first weeks. Never pay a deposit or rent before you have seen the place or a written contract: rental scams target new arrivals."],
+["Prepare your documents","Pack your passport, visa, placement documents and birth certificate. A recent birth certificate, sometimes with a certified translation, is often requested for health insurance."],
+["Plan money for the first month","You may not be paid until the end of your first month. Bring enough funds for rent, deposit and daily costs, and check what your home bank charges for payments abroad."]]},
+{h:"Your first weeks",s:"Do these soon after you arrive.",items:[
+["Validate your visa online","If your visa requires it, validate it on the official immigration site within three months of arrival. Missing this deadline can cause problems later, so do it in your first week."],
+["Meet your school and sign your contract","Bring the documents the school asks for and check your timetable and your supervisor's details. Ask when your first payment will arrive."],
+["Open a French bank account","You need your passport, visa, proof of address and your placement documents. Ask for your RIB (account details) because your employer, health insurance and CAF all ask for it."],
+["Get a French SIM or mobile plan","Many banks and online services send a code by text, so a French number helps with the other steps. Compare prepaid plans and monthly plans without a long commitment."],
+["Take out home insurance","Tenants must have it for their accommodation (assurance habitation). Your landlord will ask for the certificate, often when you receive the keys."],
+["Check housing aid from the CAF","Some assistants can get help with rent (APL). Eligibility depends on your situation and rent, so create an account on the CAF site and run the simulator."]]},
+{h:"Your first months",s:"Do these once you are settled.",items:[
+["Register with French health insurance","Apply for Sécurité sociale through ameli.fr with your birth certificate, visa and RIB. Processing can take weeks, so keep your receipts and ask your school for help if it stalls."],
+["Set up your ameli account and Carte Vitale","Once you receive your social security number, create your ameli account and request your Carte Vitale. Consider a mutuelle for extra cover."],
+["Look into transport discounts","Check the local bus and train passes in your town. Many offer reduced fares for people under 26 or for salaried staff."],
+["Find out about taxes","You may need to file a tax return in the spring, even with a small salary. Check the impots.gouv.fr site or ask your school contact."],
+["Meet other assistants","Join your académie's assistants group on social media. They can answer practical questions fast and share local tips."]]}
+];
+var KEY="assistants-checklist-v1",saved={};
+try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){saved={}}
+var app=document.getElementById("app"),total=0,html="";
+DATA.forEach(function(sec,si){
+html+='<h2>'+sec.h+'</h2><p class="sub">'+sec.s+'</p>';
+sec.items.forEach(function(it,ii){
+var id="i"+si+"_"+ii;total++;
+html+='<div class="item'+(saved[id]?' done':'')+'" id="w'+id+'"><label><input type="checkbox" id="'+id+'"'+(saved[id]?' checked':'')+'><span class="t">'+it[0]+'</span></label><details><summary>How to do it</summary><p>'+it[1]+'</p></details></div>';
+});
+});
+app.innerHTML=html;
+function update(){
+var n=0;for(var k in saved){if(saved[k])n++}
+document.getElementById("count").textContent=n+" of "+total+" done";
+var p=Math.round(n/total*100);
+document.getElementById("fill").style.width=p+"%";
+document.getElementById("pb").setAttribute("aria-valuenow",p);
+}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
+app.addEventListener("change",function(e){
+var c=e.target;if(c.type!=="checkbox")return;
+saved[c.id]=c.checked;
+document.getElementById("w"+c.id).classList.toggle("done",c.checked);
+persist();update();
+});
+document.getElementById("reset").addEventListener("click",function(){
+if(!window.confirm("Reset all your progress?"))return;
+saved={};persist();
+document.querySelectorAll("input[type=checkbox]").forEach(function(c){c.checked=false;document.getElementById("w"+c.id).classList.remove("done")});
+update();
+});
+update();
+</script>
+</body>
+</html>
